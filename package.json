@@ -1,0 +1,27 @@
+{
+  "name": "lerna-nx-node-monorepo-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example Node.js monorepo using npm workspaces, Lerna, Nx, Jenkins, and GitHub Actions.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "NX_DAEMON=false lerna run build",
+    "lint": "NX_DAEMON=false lerna run lint",
+    "test": "NX_DAEMON=false lerna run test",
+    "start:api": "npm --workspace @demo/api start",
+    "affected:build": "NX_DAEMON=false nx affected -t build",
+    "affected:lint": "NX_DAEMON=false nx affected -t lint",
+    "affected:test": "NX_DAEMON=false nx affected -t test",
+    "graph": "NX_DAEMON=false nx graph"
+  },
+  "devDependencies": {
+    "lerna": "^8.2.0",
+    "nx": "^21.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
